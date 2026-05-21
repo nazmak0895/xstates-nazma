@@ -145,7 +145,7 @@ function App() {
             disabled={!selectedState || cities.length === 0}
           >
             <option key="" value="">
-              Select City
+              {selectedState && cities.length === 0 ? 'No cities available' : 'Select City'}
             </option>
             {cities.map((city) => (
               <option key={city} value={city}>
@@ -153,6 +153,9 @@ function App() {
               </option>
             ))}
           </select>
+          {!loadingCities && selectedState && cities.length === 0 && (
+            <div className="hint">No cities available for this state.</div>
+          )}
         </div>
       </div>
 
